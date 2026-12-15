@@ -17,3 +17,18 @@ output "peering_connection_id" {
   description = "Peering connection to the default VPC."
   value       = aws_vpc_peering_connection.default.id
 }
+
+output "eks_cluster_name" {
+  description = "EKS cluster name."
+  value       = aws_eks_cluster.main.name
+}
+
+output "eks_cluster_endpoint" {
+  description = "Private EKS API endpoint."
+  value       = aws_eks_cluster.main.endpoint
+}
+
+output "eks_cluster_security_group_id" {
+  description = "Security group that allows the default VPC CIDR to reach the EKS API."
+  value       = aws_security_group.cluster.id
+}

@@ -56,3 +56,8 @@ variable "default_route_table_id" {
   description = "Main route table of the default VPC. Receives a route back to this VPC."
   type        = string
 }
+
+variable "eks_version" {
+  description = "Kubernetes version of the EKS cluster."
+  type        = string
+}

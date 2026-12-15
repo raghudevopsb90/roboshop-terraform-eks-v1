@@ -9,6 +9,8 @@ VPC for RoboShop EKS. One root module, no Terraform modules. `make apply env=dev
 - A same-account, same-region peering connection to the given default VPC, with `auto_accept = true`.
 - Three route tables (`public`, `app`, `db`), each associated to the two subnets of that tier.
 - A route for the default VPC CIDR on each of those route tables, and a route for this VPC CIDR on the default VPC route table.
+- A private EKS cluster (`endpoint_public_access = false`, `endpoint_private_access = true`) on Kubernetes `1.37`, placed in `app1` and `app2`.
+- A cluster security group that allows TCP 443 from the default VPC CIDR (`172.31.0.0/16`).
 
 ## Environments
 

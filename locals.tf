@@ -10,6 +10,11 @@ locals {
     db     = var.db_subnets
   }
 
+  app_subnet_ids = [
+    for name, subnet in local.subnets : aws_subnet.main[name].id
+    if subnet.tier == "app"
+  ]
+
   subnets = merge([
     for tier, group in local.subnet_groups : {
       for name, subnet in group : name => {
