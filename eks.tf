@@ -43,19 +43,19 @@ resource "aws_security_group" "cluster" {
   })
 }
 
-resource "aws_eks_cluster" "main" {
-  name     = "${var.vpc_name}-eks"
-  version  = var.eks_version
-  role_arn = aws_iam_role.cluster.arn
-
-  vpc_config {
-    subnet_ids              = local.app_subnet_ids
-    endpoint_private_access = true
-    endpoint_public_access  = false
-    security_group_ids      = [aws_security_group.cluster.id]
-  }
-
-  tags = local.common_tags
-
-  depends_on = [aws_iam_role_policy_attachment.cluster]
-}
+# resource "aws_eks_cluster" "main" {
+#   name     = "${var.vpc_name}-eks"
+#   version  = var.eks_version
+#   role_arn = aws_iam_role.cluster.arn
+#
+#   vpc_config {
+#     subnet_ids              = local.app_subnet_ids
+#     endpoint_private_access = true
+#     endpoint_public_access  = false
+#     security_group_ids      = [aws_security_group.cluster.id]
+#   }
+#
+#   tags = local.common_tags
+#
+#   depends_on = [aws_iam_role_policy_attachment.cluster]
+# }
