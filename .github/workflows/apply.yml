@@ -7,6 +7,7 @@ jobs:
   dev-apply:
     runs-on: self-hosted
     steps:
+      - uses: actions/checkout@v5
       - name: Terraform Apply
         run: |
           make apply env=dev
