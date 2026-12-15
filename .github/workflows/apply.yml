@@ -1,0 +1,13 @@
+name: Terraform Apply
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dev-apply:
+    runs-on: self-hosted
+    steps:
+      - name: Terraform Apply
+        run: |
+          make apply env=dev
+

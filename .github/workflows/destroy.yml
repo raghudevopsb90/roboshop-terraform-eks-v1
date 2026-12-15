@@ -1,0 +1,13 @@
+name: Terraform destroy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dev-destroy:
+    runs-on: self-hosted
+    steps:
+      - name: Terraform Destroy
+        run: |
+          make destroy env=dev
+
