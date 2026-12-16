@@ -100,33 +100,33 @@ resource "aws_iam_role_policy_attachment" "node" {
   policy_arn = each.value
 }
 
-resource "aws_eks_node_group" "main" {
-  cluster_name    = aws_eks_cluster.main.name
-  node_group_name = "${var.vpc_name}-spot"
-  node_role_arn   = aws_iam_role.node.arn
-  subnet_ids      = local.app_subnet_ids
-
-  capacity_type  = "SPOT"
-  instance_types = ["t3.medium", "t3.large", "t3.xlarge"]
-
-  scaling_config {
-    min_size     = 1
-    max_size     = 10
-    desired_size = 1
-  }
-
-  tags = local.common_tags
-
-  lifecycle {
-    ignore_changes = [scaling_config[0].desired_size]
-  }
-
-  depends_on = [
-    aws_iam_role_policy_attachment.node,
-    aws_vpc_endpoint.interface,
-    aws_vpc_endpoint.s3,
-  ]
-}
+# resource "aws_eks_node_group" "main" {
+#   cluster_name    = aws_eks_cluster.main.name
+#   node_group_name = "${var.vpc_name}-spot"
+#   node_role_arn   = aws_iam_role.node.arn
+#   subnet_ids      = local.app_subnet_ids
+#
+#   capacity_type  = "SPOT"
+#   instance_types = ["t3.medium", "t3.large", "t3.xlarge"]
+#
+#   scaling_config {
+#     min_size     = 1
+#     max_size     = 10
+#     desired_size = 1
+#   }
+#
+#   tags = local.common_tags
+#
+#   lifecycle {
+#     ignore_changes = [scaling_config[0].desired_size]
+#   }
+#
+#   depends_on = [
+#     aws_iam_role_policy_attachment.node,
+#     aws_vpc_endpoint.interface,
+#     aws_vpc_endpoint.s3,
+#   ]
+# }
 
 resource "aws_eks_access_policy_association" "console" {
   cluster_name  = aws_eks_cluster.main.name
