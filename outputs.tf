@@ -28,6 +28,11 @@ output "eks_cluster_endpoint" {
   value       = aws_eks_cluster.main.endpoint
 }
 
+output "eks_node_group_name" {
+  description = "Spot managed node group."
+  value       = aws_eks_node_group.main.node_group_name
+}
+
 output "eks_cluster_security_group_id" {
   description = "Security group that allows the default VPC CIDR to reach the EKS API."
   value       = aws_security_group.cluster.id

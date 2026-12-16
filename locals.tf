@@ -10,6 +10,11 @@ locals {
     db     = var.db_subnets
   }
 
+  public_subnet_ids = [
+    for name, subnet in local.subnets : aws_subnet.main[name].id
+    if subnet.tier == "public"
+  ]
+
   app_subnet_ids = [
     for name, subnet in local.subnets : aws_subnet.main[name].id
     if subnet.tier == "app"
