@@ -13,6 +13,7 @@ VPC for RoboShop EKS. One root module, no Terraform modules. `make apply env=dev
 - A cluster security group that allows TCP 443 from the default VPC CIDR (`172.31.0.0/16`).
 - An EKS access entry for `AWSReservedSSO_DevOpsEngineers_116fe5ae0083f958` with `AmazonEKSAdminViewPolicy`, so that role can view cluster resources, including nodes, in the console. The `/raghu` suffix is the SSO session name; access is granted to the role.
 - One Spot managed node group, `${vpc_name}-spot`, in `app1` and `app2`. Instances stay private. Instance types are `t3.medium`, `t3.large`, and `t3.xlarge`. Minimum size is 1, maximum size is 10, and the initial desired size is 1. Later changes to desired size are left alone.
+- Interface VPC endpoints for `ec2`, `ecr.api`, `ecr.dkr`, and `sts` in `app1` and `app2`, with private DNS. A security group allows TCP 443 from this VPC CIDR. An S3 gateway endpoint is attached to the app route table so image layers can be pulled with no internet route.
 
 ## Environments
 
