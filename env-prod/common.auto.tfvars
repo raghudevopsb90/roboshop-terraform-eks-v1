@@ -1,3 +1,4 @@
-aws_region  = "us-east-1"
-environment = "prod"
-eks_version = "1.37"
+aws_region            = "us-east-1"
+environment           = "prod"
+eks_version           = "1.37"
+eks_console_role_name = "AWSReservedSSO_DevOpsEngineers_116fe5ae0083f958"

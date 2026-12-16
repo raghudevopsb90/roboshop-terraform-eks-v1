@@ -61,3 +61,8 @@ variable "eks_version" {
   description = "Kubernetes version of the EKS cluster."
   type        = string
 }
+
+variable "eks_console_role_name" {
+  description = "IAM Identity Center role name that can view this cluster in the AWS console. The session name after the slash is not used."
+  type        = string
+}

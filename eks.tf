@@ -43,10 +43,18 @@ resource "aws_security_group" "cluster" {
   })
 }
 
+data "aws_iam_role" "console" {
+  name = var.eks_console_role_name
+}
+
 resource "aws_eks_cluster" "main" {
   name     = "${var.vpc_name}-eks"
   version  = var.eks_version
   role_arn = aws_iam_role.cluster.arn
+
+  access_config {
+    authentication_mode = "API_AND_CONFIG_MAP"
+  }
 
   vpc_config {
     subnet_ids              = local.app_subnet_ids
@@ -58,4 +66,20 @@ resource "aws_eks_cluster" "main" {
   tags = local.common_tags
 
   depends_on = [aws_iam_role_policy_attachment.cluster]
+}
+
+resource "aws_eks_access_entry" "console" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = data.aws_iam_role.console.arn
+  type          = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "console" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = aws_eks_access_entry.console.principal_arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"
+
+  access_scope {
+    type = "cluster"
+  }
 }
