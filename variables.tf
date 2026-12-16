@@ -66,3 +66,8 @@ variable "eks_console_role_name" {
   description = "IAM Identity Center role name that can view this cluster in the AWS console. The session name after the slash is not used."
   type        = string
 }
+
+variable "eks_admin_role_arn" {
+  description = "IAM role ARN that receives AmazonEKSClusterAdminPolicy on this cluster."
+  type        = string
+}
