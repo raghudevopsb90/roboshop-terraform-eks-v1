@@ -77,7 +77,7 @@ resource "aws_eks_access_entry" "console" {
 resource "aws_eks_access_policy_association" "console" {
   cluster_name  = aws_eks_cluster.main.name
   principal_arn = aws_eks_access_entry.console.principal_arn
-  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdminViewPolicy"
 
   access_scope {
     type = "cluster"

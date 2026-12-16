@@ -11,7 +11,7 @@ VPC for RoboShop EKS. One root module, no Terraform modules. `make apply env=dev
 - A route for the default VPC CIDR on each of those route tables, and a route for this VPC CIDR on the default VPC route table.
 - A private EKS cluster (`endpoint_public_access = false`, `endpoint_private_access = true`) on Kubernetes `1.37`, placed in `app1` and `app2`.
 - A cluster security group that allows TCP 443 from the default VPC CIDR (`172.31.0.0/16`).
-- An EKS access entry for `AWSReservedSSO_DevOpsEngineers_116fe5ae0083f958` with `AmazonEKSViewPolicy`, so that role can view cluster resources in the console. The `/raghu` suffix is the SSO session name; access is granted to the role.
+- An EKS access entry for `AWSReservedSSO_DevOpsEngineers_116fe5ae0083f958` with `AmazonEKSAdminViewPolicy`, so that role can view cluster resources, including nodes, in the console. The `/raghu` suffix is the SSO session name; access is granted to the role.
 
 ## Environments
 
