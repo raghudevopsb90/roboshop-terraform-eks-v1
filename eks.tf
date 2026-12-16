@@ -104,7 +104,7 @@ resource "aws_eks_node_group" "main" {
   cluster_name    = aws_eks_cluster.main.name
   node_group_name = "${var.vpc_name}-spot"
   node_role_arn   = aws_iam_role.node.arn
-  subnet_ids      = local.public_subnet_ids
+  subnet_ids      = local.app_subnet_ids
 
   capacity_type  = "SPOT"
   instance_types = ["t3.medium", "t3.large", "t3.xlarge"]

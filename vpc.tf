@@ -10,10 +10,9 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "main" {
   for_each = local.subnets
 
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = each.value.cidr
-  availability_zone       = each.value.az
-  map_public_ip_on_launch = each.value.tier == "public"
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = each.value.cidr
+  availability_zone = each.value.az
 
   tags = merge(local.common_tags, {
     Name = "${var.vpc_name}-${each.key}"
@@ -46,20 +45,6 @@ resource "aws_route_table_association" "main" {
 
   subnet_id      = aws_subnet.main[each.key].id
   route_table_id = aws_route_table.tier[each.value.tier].id
-}
-
-resource "aws_internet_gateway" "main" {
-  vpc_id = aws_vpc.main.id
-
-  tags = merge(local.common_tags, {
-    Name = var.vpc_name
-  })
-}
-
-resource "aws_route" "public_internet" {
-  route_table_id         = aws_route_table.tier["public"].id
-  destination_cidr_block = "0.0.0.0/0"
-  gateway_id             = aws_internet_gateway.main.id
 }
 
 resource "aws_route" "to_default_vpc" {
